@@ -68,3 +68,7 @@ note that THESE FILES ARE INCOMPLETE and contain fields which must be filled out
 user (such as identifying the appropriate work directory, as described above). You can
 get started by saving one of the example configuration files to your home directory, and
 then modifying it as appropriate for your particular computational resources.
+
+## Start Mapping!
+
+Now that you've gotten everything set up, it's time to start making genes-in-genome maps!
