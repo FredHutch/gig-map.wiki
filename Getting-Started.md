@@ -16,7 +16,33 @@ being run on a standalone computer such as a personal computer or a dedicated la
 server, the simplest way to support this behavior is to install
 [Docker Desktop](https://www.docker.com/products/docker-desktop) and configure Nextflow
 to use Docker as described below. However, this approach is not practical for shared
-computing clusters, and is not required for cloud computing platforms. 
+computing clusters, and is not required for cloud computing platforms.
+
+## Configure Singularity (for shared computing clusters)
+
+The alternative to Docker which can be provided on shared computing clusters is
+called [Singularity](https://sylabs.io/guides/3.5/user-guide/index.html). Before using
+this system, please make contact with your system administrator to ensure that Singularity
+is installed and configured appropriately for your account. This allows you to run
+Nextflow-based workflows which use Docker images to manage software dependencies.
+
+## Identify Scratch Space
+
+Nextflow allows you select the location of any temporary files which are produced
+during the course of workflow execution. These files are not automatically deleted
+when the workflow completes, which can be helpful for debugging errors or 'resuming'
+partially completed runs. However, over time this can needlessly clog up your file
+system. By default, Nextflow just writes these files to a folder called `work/` inside
+the folder where the workflow was launched. However, a useful practice is to keep
+all of these files in a common location across all workflow runs so that they can be
+more easily cleaned up to save space. Don't worry, these files will never conflict
+with each other (Nextflow keeps track of that for you). In the Nextflow configuration
+(described below) there is an option to specify a `workDir`, which can be used to
+specify an absolute filepath where all temporary files will be placed. If running
+on a local system, this path must point to a local folder. If running on a cloud
+computing service, make sure to use a storage location within your cloud computing
+account. Finally, if running on a shared computing cluster, make sure to use the
+'scratch' storage volume which has been made available to you.
 
 ## Configure Nextflow
 
@@ -33,4 +59,12 @@ every subsequent run. But don't worry, you can always override or change this
 configuration in the future if you need to!
 
 Example Configurations:
-- [Using 
+- [Using Docker Locally](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/config_docker/nextflow.config)
+- [Using Singularity on SLURM](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/config_singularity/nextflow.config)
+- [Using AWS Batch](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/config_aws/nextflow.config)
+
+To help you get started, a set of example configurations are provided above. Please
+note that THESE FILES ARE INCOMPLETE and contain fields which must be filled out by the
+user (such as identifying the appropriate work directory, as described above). You can
+get started by saving one of the example configuration files to your home directory, and
+then modifying it as appropriate for your particular computational resources.
