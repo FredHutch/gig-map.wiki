@@ -13,3 +13,5 @@ Sections:
 - [[Deduplicating Genes|deduplicating-genes]]
 - [[Aligning Genes to Genomes|aligning-genes-to-genomes]]
 - [[Rendering Displays|rendering-displays]]
+
+![Screenshot](https://github.com/FredHutch/gig-map/raw/main/example_files/screenshots/Screen%20Shot%202021-12-14%20at%203.48.19%20PM.png)
