@@ -1,4 +1,4 @@
-Just as every human has their own personal genome, so does every microbe. As genome sequencing
+Just as every human has their own personal genome, so too does every microbe. As genome sequencing
 technology has become more rapid, accurate, and affordable, the number of sequenced microbial genomes
 has increased exponentially. With this greater availability of microbial genome sequences, it can be
 extremely useful to compare groups of microbes to understand how they relate to each other. The `gig-map`
