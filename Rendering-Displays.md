@@ -52,7 +52,6 @@ the following params:
 ```
 {
     "rdb": "alignments/alignments.rdb",
-    "output_prefix": "gig-map",
     "output_folder": "output",
     "gene_annotations": "gene_annotations.csv",
     "genome_annotations": "genome_annotations.csv"
@@ -77,7 +76,6 @@ with the following syntax:
 ```
 {
     "rdb": "alignments/alignments.rdb",
-    "output_prefix": "gig-map",
     "output_folder": "output",
     "gene_annotations": "gene_annotations.csv",
     "genome_annotations": "genome_annotations.csv",
