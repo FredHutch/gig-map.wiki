@@ -54,7 +54,6 @@ parameter as follows:
     "genomes": "downloaded_genomes/*",
     "genes_fasta": "downloaded_genes/clustered.genes.fasta.gz",
     "output_folder": "alignments",
-    "output_prefix": "alignments",
     "min_gene_length": 100
 }
 ```
@@ -69,7 +68,6 @@ parameter as follows:
       --genes_dmnd          Amino acid sequences to search for (DIAMOND database format *.dmnd)
                             (either --genes_fasta or --genes_dmnd is required)
       --output_folder       Folder to write output files to
-      --output_prefix       Prefix to use for output file names
 
     Optional Arguments:
       --marker_genes        Optionally provide marker genes in FASTA format which will be used
