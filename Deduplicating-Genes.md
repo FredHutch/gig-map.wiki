@@ -43,7 +43,7 @@ working directory. Please modify any of the values in the `deduplicate.params.js
 file as appropriate for your use-case.
 
 Once you are satisfied that the `deduplicate.params.json` file is pointing to the
-right set of inputs and outputs, start the download process by running:
+right set of inputs and outputs, start the deduplicate process by running:
 ```
 bash deduplicate.sh
 ```
