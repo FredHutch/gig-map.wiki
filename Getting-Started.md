@@ -1,5 +1,13 @@
 To get started with `gig-map`, there are a small number of tasks which are required.
 
+## Install Python Libraries
+
+Download the `requirements.txt` and run `pip` against it to install required Python libraries, run the following commands:
+```
+wget https://raw.githubusercontent.com/FredHutch/gig-map/main/requirements.txt
+pip install -r requirements.txt
+```
+
 ## Install Nextflow
 
 The `gig-map` software uses Nextflow to coordinate all of its constituent tasks.
