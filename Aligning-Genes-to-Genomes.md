@@ -35,7 +35,7 @@ file as appropriate for your use-case.
 Once you are satisfied that the `alignments.params.json` file is pointing to the
 right set of inputs and outputs, start the download process by running:
 ```
-bash alignments.sh
+bash align.sh
 ```
 
 ## Adding Custom Parameters
