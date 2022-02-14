@@ -1,9 +1,21 @@
 To get started with `gig-map`, there are a small number of tasks which are required.
 
+## Install Prerequisite Command Line Tools
+
+For Ubuntu 20.04, run the following commands:
+```
+sudo apt install cd-hit diamond-aligner mash clustalo redis-tools redis-server
+```
+
+## Install raxml-ng
+
+Download the [binary release](https://github.com/amkozlov/raxml-ng/releases/download/1.1.0/raxml-ng_v1.1.0_linux_x86_64.zip) and unzip it to a $PATH location, such as /usr/local/bin
+
 ## Install Python Libraries
 
 Download the `requirements.txt` and run `pip` against it to install required Python libraries, run the following commands:
 ```
+pip install numpy
 wget https://raw.githubusercontent.com/FredHutch/gig-map/main/requirements.txt
 pip install -r requirements.txt
 ```
