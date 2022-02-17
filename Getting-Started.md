@@ -1,3 +1,13 @@
+## Hardware Requirements For Local Single Server Execution
+
+We believe that the actual hardware requirements depend on the data size of the calculation, yet we don't have such precise stats for varying data sizes. We've just set up some default lower limits for CPU and MEM, we believe for larger data that can't be processed using the default specification, you must know how to tweak with the settings.
+
+As per the `mem_veryhigh` label of the `standard profile` in the [nextflow.config](https://github.com/FredHutch/gig-map/blob/main/nextflow.config), we need CPU/CPUs with 16 threads and 120GB of RAM to successfully run all the steps. To change this limit, we can do one of the following(somewhat complicated, for beginners, just make sure that you have a PC that meets the above requirements):
+- If you know how to setup the docker environment to run gig-map, and your hardware have more the 2 cores and 4GB, you can edit the running scripts (`download.sh` `deduplicate.sh` `align.sh` and `render.sh`, they'll be discussed in the following pages of this wiki), add `-profile testing` option to the `nextflow` command.
+- Fork the original Github repo, edit the `nextflow.config` therein(you can edit the value in the `standard profile`, or add another profile, as the `smallmem profile` in [this new repo](https://github.com/kinzlaw/gig-map/blob/main/nextflow.config)), then edit the running scripts, change the original `FredHutch/gig-map` repo to your forked one(such as `kinzlaw/gig-map` in my case). The reason that we need to fork the repo, is because every time we execute `nextflow`, it will automatically pull the repo from Github, so changing the `nextflow.config` file locally(as a note, `nextflow` save pulled files under `~/.nextflow/assets/`) may not work.
+
+***
+
 To get started with `gig-map`, there are a small number of tasks which are required.
 
 ## Install Prerequisite Command Line Tools
