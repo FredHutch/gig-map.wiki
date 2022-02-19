@@ -1,34 +1,16 @@
-## Hardware Requirements For Local Single Server Execution
+## Hardware Requirements For Local Execution
 
-We believe that the actual hardware requirements depend on the data size of the calculation, yet we don't have such precise stats for varying data sizes. We've just set up some default lower limits for CPU and MEM, we believe for larger data that can't be processed using the default specification, you must know how to tweak with the settings.
+The amount of computational resources (CPU and RAM) needed to run any analysis depends on the number
+and size of the genes and genomes being analyzed. However, there is no easy way to predict the precise
+requirements based on the inputs alone.
 
-As per the `mem_veryhigh` label of the `standard profile` in the [nextflow.config](https://github.com/FredHutch/gig-map/blob/main/nextflow.config), we need `CPU/CPUs with 16 threads and 120GB of RAM` to successfully run all the steps. To change this limit, we can do one of the following(somewhat complicated, for beginners, just make sure that you have a PC that meets the above requirements):
-- If you know how to setup the docker environment to run gig-map, and your hardware have more the 2 cores and 4GB, you can edit the running scripts (`download.sh` `deduplicate.sh` `align.sh` and `render.sh`, they'll be discussed in the following pages of this wiki), add `-profile testing` option to the `nextflow` command.
-- Fork the original Github repo, edit the `nextflow.config` therein(you can directly edit the value in the `standard profile`, or add another profile, as the `smallmem profile` in [this new repo](https://github.com/kinzlaw/gig-map/blob/main/nextflow.config)), then edit the running scripts, change the original `FredHutch/gig-map` repo to your forked one(such as `kinzlaw/gig-map` in my case). The reason that we need to fork the repo, is because every time we execute `nextflow`, it will automatically pull the repo from Github, so changing the `nextflow.config` file locally(as a note, `nextflow` saves pulled files under `~/.nextflow/assets/`) may not work.
-
-***
-
-To get started with `gig-map`, there are a small number of tasks which are required.
-
-## Install Prerequisite Command Line Tools
-
-For Ubuntu 20.04, run the following commands:
-```
-sudo apt install cd-hit diamond-aligner mash clustalo redis-tools redis-server
-```
-
-## Install raxml-ng
-
-Download the [binary release](https://github.com/amkozlov/raxml-ng/releases/download/1.1.0/raxml-ng_v1.1.0_linux_x86_64.zip) and unzip it to a $PATH location, such as /usr/local/bin
-
-## Install Python Libraries
-
-Download the `requirements.txt` and run `pip` against it to install required Python libraries, run the following commands:
-```
-pip install numpy
-wget https://raw.githubusercontent.com/FredHutch/gig-map/main/requirements.txt
-pip install -r requirements.txt
-```
+We have specified some general specifications for the computational requirements in each step within the
+workflow, but it may be necessary for a user to adjust those settings. All of the resource specifications
+are defined in the file `nextflow.config`. To provide alternate values simply (1) make a copy of this file
+on your own computer, (2) modify the settings listed in any field, and (3) specify this modified configuration
+file with the `-c` flag when running the workflow (e.g. `nextflow run FredHutch/gig-map -c YOUR.nextflow.config`).
+There is no need to fork the repo to change any of the settings in `nextflow.config`, since the file provided
+by the `-c` flag will always take priority over the configuration in the repo.
 
 ## Install Nextflow
 
@@ -98,6 +80,32 @@ note that THESE FILES ARE INCOMPLETE and contain fields which must be filled out
 user (such as identifying the appropriate work directory, as described above). You can
 get started by saving one of the example configuration files to your home directory, and
 then modifying it as appropriate for your particular computational resources.
+
+## Running Without Docker
+
+The preferred way to run `gig-map` is using Docker to manage all of the software dependencies. If this is
+not possible, then an alternate approach is to install all of these individual software packages on your
+local computer. 
+
+### Install Prerequisite Command Line Tools
+
+For Ubuntu 20.04, run the following commands:
+```
+sudo apt install cd-hit diamond-aligner mash clustalo redis-tools redis-server
+```
+
+### Install raxml-ng
+
+Download the [binary release](https://github.com/amkozlov/raxml-ng/releases/download/1.1.0/raxml-ng_v1.1.0_linux_x86_64.zip) and unzip it to a $PATH location, such as /usr/local/bin
+
+### Install Python Libraries
+
+Download the `requirements.txt` and run `pip` against it to install required Python libraries, run the following commands:
+```
+pip install numpy
+wget https://raw.githubusercontent.com/FredHutch/gig-map/main/requirements.txt
+pip install -r requirements.txt
+```
 
 ## Start Mapping!
 
