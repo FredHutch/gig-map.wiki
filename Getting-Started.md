@@ -30,6 +30,8 @@ server, the simplest way to support this behavior is to install
 to use Docker as described below. However, this approach is not practical for shared
 computing clusters, and is not required for cloud computing platforms.
 
+To enable Docker when running `gig-map`, simply include the flag `-profile standard,docker`
+
 ## Configure Singularity (for shared computing clusters)
 
 The alternative to Docker which can be provided on shared computing clusters is
