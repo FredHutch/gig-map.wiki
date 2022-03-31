@@ -104,7 +104,7 @@ Download the [binary release](https://github.com/amkozlov/raxml-ng/releases/down
 
 Download the `requirements.txt` and run `pip` against it to install required Python libraries, run the following commands:
 ```
-pip install numpy
+pip install numpy pandas
 wget https://raw.githubusercontent.com/FredHutch/gig-map/main/requirements.txt
 pip install -r requirements.txt
 ```
