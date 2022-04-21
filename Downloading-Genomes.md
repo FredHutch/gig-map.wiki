@@ -12,37 +12,16 @@ the top-right corner of the genome list) to save a file (often called `prokaryot
 to your computer. This file can then be used as an input to the `gig-map` download utility
 to save that group of genomes to your computer.
 
-## Downloading Genomes
+## Downloading Genomes or Genes
 
-To start, create or identify a folder which will be used to run this analysis. Next,
-download these two template files to help you set up the download process:
-- [download.params.json](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/run_download/download.params.json)
-- [download.sh](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/run_download/download.sh)
+To download the set of genomes or genes which are found in each of the
+NCBI accessions in the CSV, use the tools `download_genes` or `download_genomes`. The only argument for each of these tools is the CSV
+containing the list of NCBI accessions. The output files will be downloaded
+to your working directory within the sub-folder `genomes/` or `genes/`.
 
-The `download.params.json` file allows you to specify which list of genomes (the
-CSV file downloaded from NCBI) will be used, and in what location the downloaded
-files will be placed. The `download.sh` file is a script which will launch the
-appropriate utility within `gig-map` using the parameters specified in `download.params.json`
+## Useful References
 
-To list the complete set of options available for the download utility, run the
-following command:
-```
-bash download.sh --help
-```
-
-By default, these files are set up to download the genomes listed in a file named
-`prokaryotes.csv` and saving them to a folder named `downloaded_genomes/` within the
-working directory. Please modify any of the values in the `download.params.json`
-file as appropriate for your use-case.
-
-Once you are satisfied that the `download.params.json` file is pointing to the
-right set of inputs and outputs, start the download process by running:
-```
-bash download.sh
-```
-
-## Downloading Multiple Genome Lists
-
-If you would like to download a combined set of multiple lists of genomes at once,
-you may specify a list of CSV files (downloaded from NCBI) in the `download.params.json`
-with a comma (but no spaces) between each file path.
+Other useful references may be:
+- [[Deduplicating genes|deduplicating-genomes]]
+- [[Getting started|getting-started]]
+- [[Scientific background|scientific-background]]

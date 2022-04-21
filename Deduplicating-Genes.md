@@ -11,47 +11,25 @@ To make it easier to prepare a set of genes for alignment, we have included a ut
 for _deduplication_, or selecting a subset of genes which have unique sequences
 (based on a specified threshold of alignment identity and coverage).
 
-## Downloading Genes from NCBI
-
-The `gig-map` deduplication utility can be used to filter down any set of genes
-in FASTA format. However, it also provides an easy way for the user to deduplicate
-the genes present in a collection of genomes in the NCBI Genome Database. To
-identify a collection of genomes from this database, follow the instructions
-provided [for the genome download utility](https://github.com/FredHutch/gig-map/wiki/Downloading-Genomes/).
 
 ## Deduplicating Genes
 
-To start, create or identify a folder which will be used to run this analysis. Next,
-download these two template files to help you set up the deduplication process:
-- [deduplicate.params.json](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/run_deduplicate/deduplicate.params.json)
-- [deduplicate.sh](https://raw.githubusercontent.com/FredHutch/gig-map/main/example_files/run_deduplicate/deduplicate.sh)
+To deduplicate a collection of genes, the input genes must be present within
+one or more gzip-compressed FASTA files in a single folder. If you want
+to combine files which are located in different folders, simply create symlinks
+for those files into a single folder.
 
-The `deduplicate.params.json` file allows you to specify which set of genes (by default, the
-CSV file downloaded from NCBI) will be used, and in what location the deduplicated
-genes will be placed. The `deduplicate.sh` file is a script which will launch the
-appropriate utility within `gig-map` using the parameters specified in `deduplicate.params.json`
+Using the `deduplicate_genes` tool, the options available to the user are:
 
-To list the complete set of options available for the download utility, run the
-following command:
-```
-bash deduplicate.sh --help
-```
+- `genes`: Folder containing all genes to be analyzed. All files must be in amino acid FASTA format (gzip-compressed)
+- `cluster_similarity`: Amino acid similarity used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
+- `cluster_coverage`: Alignment coverage coverage used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
+- `min_gene_length`Minimum amino acid length threshold used to filter genes [default: 50]
 
-By default, these files are set up to download the genes listed in a file named
-`prokaryotes.csv` and saving them to a folder named `downloaded_genes/` within the
-working directory. Please modify any of the values in the `deduplicate.params.json`
-file as appropriate for your use-case.
 
-Once you are satisfied that the `deduplicate.params.json` file is pointing to the
-right set of inputs and outputs, start the deduplicate process by running:
-```
-bash deduplicate.sh
-```
+## Useful References
 
-## Deduplicating Custom Genes
-
-The example files provided above are set up to download genomes listed with the
-`genome_tables` parameter (which must point to a CSV file downloaded from NCBI).
-If you would like instead to deduplicate the gene sequences which are present in
-a set of local files (in FASTA format), use instead the `genes_fasta` parameter
-in the `deduplicate.params.json` file.
+Other useful references may be:
+- [[Downloading genes from NCBI|downloading-genomes]]
+- [[Getting started|getting-started]]
+- [[Scientific background|scientific-background]]
