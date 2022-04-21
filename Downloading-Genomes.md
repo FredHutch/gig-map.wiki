@@ -22,6 +22,6 @@ to your working directory within the sub-folder `genomes/` or `genes/`.
 ## Useful References
 
 Other useful references may be:
-- [[Deduplicating genes|deduplicating-genomes]]
+- [[Deduplicating genes|deduplicating-genes]]
 - [[Getting started|getting-started]]
 - [[Scientific background|scientific-background]]
