@@ -53,6 +53,8 @@ To install the `gig-map` repository of tools in your environment simply:
 
 And this repository will be added to your environment.
 
+![download_repository](https://user-images.githubusercontent.com/5215560/165820860-3b330286-e91f-4e0f-ab0e-55359d32015b.gif)
+
 To update the version of `gig-map` being used on your system, you can
 select the option:
 
