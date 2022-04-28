@@ -24,8 +24,9 @@ Using the `deduplicate_genes` tool, the options available to the user are:
 - `genes`: Folder containing all genes to be analyzed. All files must be in amino acid FASTA format (gzip-compressed)
 - `cluster_similarity`: Amino acid similarity used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
 - `cluster_coverage`: Alignment coverage coverage used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
-- `min_gene_length`Minimum amino acid length threshold used to filter genes [default: 50]
+- `min_gene_length`: Minimum amino acid length threshold used to filter genes [default: 50]
 
+![deduplicate_genes](https://user-images.githubusercontent.com/5215560/165821197-d08febc3-8b41-4786-8ba6-a68752dd0c76.gif)
 
 ## Useful References
 
