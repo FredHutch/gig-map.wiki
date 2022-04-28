@@ -19,7 +19,13 @@ NCBI accessions in the CSV, use the tools `download_genes` or `download_genomes`
 containing the list of NCBI accessions. The output files will be downloaded
 to your working directory within the sub-folder `genomes/` or `genes/`.
 
+### Download Genomes
+
 ![download_genomes](https://user-images.githubusercontent.com/5215560/165821103-bdf7ee32-5b00-46f6-899e-1454603d86b9.gif)
+
+### Download Genes
+
+![download_genes](https://user-images.githubusercontent.com/5215560/165845727-737cd99d-a210-4e7f-a3a1-46d5dd248812.gif)
 
 ## Useful References
 
