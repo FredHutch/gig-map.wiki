@@ -21,6 +21,7 @@ Using the `render` tool, the user may select options for:
 - `geneAnnot_label_col`: Column in the gene annotation file used to label genes
 - `geneAnnot_color_col`: Column in the gene annotation file used for color labeling of genes (multiple columns may be used with a comma delimiter, e.g. 'function,expressed')
 
+![render](https://user-images.githubusercontent.com/5215560/165821401-73e044d7-64fc-4b49-a8d2-f63bf9582553.gif)
 
 ## Useful References
 
