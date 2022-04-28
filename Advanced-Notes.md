@@ -12,6 +12,15 @@ file with the `-c` flag when running the workflow (e.g. `nextflow run FredHutch/
 There is no need to fork the repo to change any of the settings in `nextflow.config`, since the file provided
 by the `-c` flag will always take priority over the configuration in the repo.
 
+## Using Singularity instead of Docker
+
+The documentation in this wiki is oriented to a user who is using Docker to run all
+of the software containers needed by `gig-map`. For users who do not have access to Docker
+(e.g., users of a shared computing cluster) the best alternative may be
+[Singularity](https://sylabs.io/guides/2.6/user-guide/singularity_and_docker.html).
+To help support this alternate use-case, we have provided
+[[more details here on using Singularity|using-singularity]] to run `gig-map`.
+
 ## Configure Nextflow
 
 The wonderful thing about Nextflow is that it can be used to run bioinformatics
