@@ -1,5 +1,6 @@
   * [Home](./Home)
   * [Getting Started](./Getting-Started)
+  * [Tutorial](./Tutorial)
   * [Scientific Background](./Scientific-Background)
   * [Tool Inventory](./Tool-Inventory)
     * [Downloading Genomes and Genes](./downloading-genomes)

@@ -25,6 +25,18 @@ Using the `align_genomes` tool, the options available to the user are:
 
 ![align_genes](https://user-images.githubusercontent.com/5215560/165821266-9d3c142a-eaaa-4c91-af8d-e70e69e755f6.gif)
 
+## Outputs
+
+The output from this step will include:
+ - `genomes.aln.csv.gz`: A table with all of the alignments which were found
+ - `distances.csv.gz`: A table of genome-genome similarity (ANI)
+ - `genomes.gene_order.txt.gz`: A table with the ordering of genes which resulted from this collection of alignments
+ - `gigmap.*.html`: A quick-and-dirty visualization of the gene-to-genome alignment
+ - `gigmap.rdb`: A complete archive of the aligned information which can be used in the interactive `gig-map` display tool
+ - `genome.manifest.csv`: A template genome annotation table which can be used to build out more complex visualizations
+ - `gene.manifest.csv`: A similar template annotation table for the genes used in the analysis
+
+
 ## Useful References
 
 Other useful references may be:

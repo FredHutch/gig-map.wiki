@@ -18,6 +18,13 @@ within the repository.
 
 [[Read Details on Getting Started|getting-started]]
 
+### Tutorial
+
+Want to get started analyzing your data? Follow this step-by-step guide to analyze
+your collection of genes and genomes.
+
+[[Dive into the Tutorial|tutorial]]
+
 ### Scientific Background
 
 The world of pan-genome analysis is rather complex, and `gig-map` only tackles a very
