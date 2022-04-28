@@ -23,6 +23,7 @@ Using the `align_genomes` tool, the options available to the user are:
 - `max_overlap`: Any alignment which overlaps a higher-scoring alignment by more than this will be filtered out [default: 50]
 - `query_gencode`: Genetic code used for conceptual translation of genome sequences [default: 11]
 
+![align_genes](https://user-images.githubusercontent.com/5215560/165821266-9d3c142a-eaaa-4c91-af8d-e70e69e755f6.gif)
 
 ## Useful References
 
