@@ -83,7 +83,9 @@ Once you're ready to make your own maps, navigate to a folder which you want
 to use for the outputs of one of the tools, launch the `wb`, select
 `Run Tool`, and select the `gig-map` tool that you want to run.
 
-[[See the Tool Inventory|tool-inventory]]
+
+- [[Follow an Analysis Tutorial|tutorial]]
+- [[See the Tool Inventory|tool-inventory]]
 
 ## Advanced Notes
 
