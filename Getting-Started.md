@@ -42,6 +42,13 @@ in a format which can be used by the BASH Workbench.
 
 To install the BASH Workbench, follow [the instructions here](https://github.com/FredHutch/bash-workbench/wiki).
 
+One of the benefits of using the BASH Workbench is that it helps provide
+guidance when setting up the parameters for a particular analysis, making
+it harder to mistype file paths, add variables of the wrong type, or ask
+for an option which isn't available.
+
+![enter-params](https://user-images.githubusercontent.com/5215560/165968603-89f0c86b-f4b9-4a70-b9fa-dc4b4990e59c.gif)
+
 ## Load the Repository
 
 To install the `gig-map` repository of tools in your environment simply:
