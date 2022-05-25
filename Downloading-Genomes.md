@@ -30,6 +30,11 @@ to your working directory within the sub-folder `genomes/` or `genes/`.
 - `genomes/`: A folder containing the downloaded genomes
 - `genomes.annot.csv.gz`: A table of annotations for all of the downloaded genomes
 
+or
+
+- `genes/`: A folder containing the downloaded genes (one file per genome)
+- `genes.annot.csv.gz`: A table of annotations for all of the genomes which were used to download genes
+
 ### Download Genomes
 
 ![download_genomes](https://user-images.githubusercontent.com/5215560/165821103-bdf7ee32-5b00-46f6-899e-1454603d86b9.gif)
