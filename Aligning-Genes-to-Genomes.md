@@ -12,8 +12,11 @@ one or more gzip-compressed FASTA files in a single folder. If you want
 to combine files which are located in different folders, simply create symlinks
 for those files into a single folder.
 
-Using the `align_genomes` tool, the options available to the user are:
-- `genes`: Single file containing all genes to be aligned, in amino acid FASTA format (gzip-compressed)
+## Inputs and Outputs
+
+### Inputs
+
+- `genes`: Single file containing all genes to be aligned, in amino acid FASTA format (gzip-compressed) (e.g. `centroids.faa.gz` from the deduplicate outputs)
 - `genomes`: Folder containing all genomes to align against (gzip-compressed FASTA format)
 - `collect_results`: After aligning genomes, perform all additional analyses needed for visualization (true/false)
 - `min_coverage`: Minimum proportion of a gene which must align in order to retain the alignment [default: 90]
@@ -23,9 +26,7 @@ Using the `align_genomes` tool, the options available to the user are:
 - `max_overlap`: Any alignment which overlaps a higher-scoring alignment by more than this will be filtered out [default: 50]
 - `query_gencode`: Genetic code used for conceptual translation of genome sequences [default: 11]
 
-![align_genes](https://user-images.githubusercontent.com/5215560/165821266-9d3c142a-eaaa-4c91-af8d-e70e69e755f6.gif)
-
-## Outputs
+### Outputs
 
 The output from this step will include:
  - `genomes.aln.csv.gz`: A table with all of the alignments which were found
@@ -36,6 +37,7 @@ The output from this step will include:
  - `genome.manifest.csv`: A template genome annotation table which can be used to build out more complex visualizations
  - `gene.manifest.csv`: A similar template annotation table for the genes used in the analysis
 
+![align_genes](https://user-images.githubusercontent.com/5215560/165821266-9d3c142a-eaaa-4c91-af8d-e70e69e755f6.gif)
 
 ## Useful References
 
