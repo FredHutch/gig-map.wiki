@@ -19,12 +19,20 @@ one or more gzip-compressed FASTA files in a single folder. If you want
 to combine files which are located in different folders, simply create symlinks
 for those files into a single folder.
 
-Using the `deduplicate_genes` tool, the options available to the user are:
+## Inputs and Outputs
+
+### Inputs
 
 - `genes`: Folder containing all genes to be analyzed. All files must be in amino acid FASTA format (gzip-compressed)
 - `cluster_similarity`: Amino acid similarity used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
 - `cluster_coverage`: Alignment coverage coverage used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
 - `min_gene_length`: Minimum amino acid length threshold used to filter genes [default: 50]
+
+### Outputs
+
+- `centroids.faa.gz`: Sequences of the deduplicated genes (FASTA)
+- `centroids.annot.csv.gz`: Table with any annotations available for the deduplicated genes (columns: `gene_id` and `combined_name`)
+- `centroids.membership.csv.gz`: Description of which genes were grouped together by the `mmseqs2` algorithm during deduplication
 
 ![deduplicate_genes](https://user-images.githubusercontent.com/5215560/165821197-d08febc3-8b41-4786-8ba6-a68752dd0c76.gif)
 
