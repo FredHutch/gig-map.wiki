@@ -7,6 +7,7 @@
     * [Deduplicating Genes](./deduplicating-genes)
     * [Aligning Genes to Genomes](./aligning-genes-to-genomes)
     * [Rendering Displays](./rendering-displays)
+    * [Searching Genomes](./searching-genomes)
   * [Advanced Notes](./Advanced-Notes)
     * [Using Singularity](./Using-Singularity)
     * [Scratch Space](./Scratch-Space)
