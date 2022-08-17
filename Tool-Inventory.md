@@ -30,3 +30,9 @@ annotations and providing an interactive HTML interface.
 
 [[Rendering Displays|rendering-displays]]
 
+## Searching Genomes for Genes
+
+Quickly identify which genomes from a collection may contain
+a set of genes of interest.
+
+[[Searching Genomes|searching-genomes]]
