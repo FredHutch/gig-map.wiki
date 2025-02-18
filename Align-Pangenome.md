@@ -11,7 +11,7 @@ results using the same gene catalog, the diversity of a collection of
 organisms can be collapsed into units of those co-occurrent genetic
 elements.
 
-Parameters:
+#### Parameters:
 ```
 --genes             Path of single deduplicated amino acid FASTA file to be used for alignment
 --reads             Folder containing the set of FASTQ files to align against those genes
@@ -43,3 +43,11 @@ Parameters:
 --min_n_reads       Exclude any samples with fewer than this number of reads aligned (default: 0)
 --min_n_genes       Exclude any samples with fewer than this number of genes detected (default: 0)
 ```
+
+#### Application Notes:
+
+1. The `genes` parameter should point to the `centroids.faa.gz` output from `build_pangenome.nf`.
+2. The value of `min_identity` should ideally match that which was used to construct the pangenome.
+3. The combination of `min_n_reads` and `min_n_genes` can be used to filter out samples from the final outputs, with the aim of excluding low-coverage samples.
+4. To identify gene bins which are differentially abundant between groups of samples, point to a `metadata` CSV which includes the metadata labels for each sample and specify the column which contains the basis of comparison with `formula`. The best way to make sure that the sample labels in `metadata` match up with the FASTQ inputs is to include a `samplesheet` CSV which explicitly states which FASTQ files belong to each sample.
+5. The simplest comparison for groups of samples is to use a column with `0` or `1`, in which case those two groups will be compared with `0` as the reference and `1` as the comparitor. If you provide multiple numeric values, it will be evaluated as a linear correlation. If you provide multiple non-numeric values, it will be evaluated as a series of categorical comparisons with each unique value being compared against the reference (which is picked as the one that comes alphanumerically first).
