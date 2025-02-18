@@ -12,11 +12,20 @@ of basic utilities are set up in your computational environment. The `gig-map` r
 uses [Nextflow](www.nextflow.io) to coordinate a collection of workflows. The software
 used at each step is distributed with [Docker](https://www.docker.com/) (or 
 [Singularity](https://sylabs.io/guides/2.6/user-guide/singularity_and_docker.html)) images.
-Finally, the [BASH Workbench](https://github.com/FredHutch/bash-workbench) is the
-preferred method for configuring the launch of each individual workflow contained
+Optionally, the [BASH Workbench](https://github.com/FredHutch/bash-workbench) is a method
+described here for configuring the launch of each individual workflow contained
 within the repository.
 
 [[Read Details on Getting Started|getting-started]]
+
+### End-to-End Analysis
+
+To provide a convenient wrapper for the most common application for gig-map, there are
+two primary workflows provided:
+
+1. Build Pangenome - Construct a pan-genome collection from a collection of reference genomes
+2. Align Metagenome - Quantify the abundance of genes from a pangenome within a WGS dataset,
+and identify any gene bins which are differentially abundant between bins.
 
 ### Tutorial
 
