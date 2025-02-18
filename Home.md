@@ -23,7 +23,7 @@ within the repository.
 To provide a convenient wrapper for the most common application for gig-map, there are
 two primary workflows provided:
 
-1. Build Pangenome - Construct a pan-genome collection from a collection of reference genomes
+1. [Build Pangenome](Build-Pangenome) - Construct a pan-genome collection from a collection of reference genomes
 2. Align Metagenome - Quantify the abundance of genes from a pangenome within a WGS dataset,
 and identify any gene bins which are differentially abundant between bins.
 
