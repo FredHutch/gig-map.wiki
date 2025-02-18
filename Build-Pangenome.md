@@ -1,0 +1,42 @@
+### Build a pangenome dataset from a collection of genes and genomes
+
+#### Analysis Steps:
+
+1. Genomes and genes will be downloaded from NCBI (if needed)
+2. Genes will be deduplicated to yield a nonredundant gene catalog
+3. Genomes will be aligned against the gene catalog
+4. Genes and genomes will be binned by co-occurrence
+
+#### Parameters:
+
+```
+--genome_tsv        (optional) Table of genomes to download from NCBI (e.g. https://www.ncbi.nlm.nih.gov/datasets/genome/)
+--genome_csv        (optional) Table of genomes to download from legacy NCBI (e.g. https://www.ncbi.nlm.nih.gov/genome/browse#!/prokaryotes/)
+--genes             (optional) Folder containing the set of gene amino acid FASTAs to deduplicate
+--genomes           (optional) Folder containing the set of genome nucleotide FASTAs to align against
+--output            Folder where output files will be written
+
+--min_coverage      Minimum proportion of a gene which must align in order to retain the alignment
+                    (default: ${params.min_coverage}, ranges 0-100)
+--min_identity      Minimum percent identity of the amino acid alignment required to retain the alignment
+                    (default: ${params.min_identity}, ranges 0-100)
+--max_evalue        Maximum E-value threshold used to filter all alignments
+                    (default: ${params.max_evalue})
+--aligner           Algorithm used for alignment (default: ${params.aligner}, options: diamond, blast)
+--query_gencode     Genetic code used for conceptual translation of genome sequences
+                    (default: ${params.query_gencode})
+--max_overlap       Any alignment which overlaps a higher-scoring alignment by more than this
+                    amount will be filtered out (default: ${params.max_overlap}, range: 0-100)
+
+--min_genomes_per_gene  Minimum number of genomes for a gene to be found in to be included (default: 1)
+--max_dist_genes    Maximum Jaccard distance threshold used to group genes into bins
+--min_bin_size      Minimum number of genes needed to retain a bin
+--max_dist_genomes  Maximum Euclidean distance threshold used to group genomes based on gene bin content
+```
+
+#### Application Notes
+
+1. The workflow has been tested successfully in collections of <5k genomes from a single species. There is likely an upper limit on the number of species included in the analysis, as reflected by the number of unique genes included in the analysis. Generally speaking, the tool may work for a genus or collection of species, but likely not much beyond that.
+2. To filter out information from poor quality assemblies, try increasing the `min_genomes_per_gene` parameter. This will exclude genes from the analysis which are found in fewer than the indicated number of genomes. The number you set this to may depend on the number of genomes that are included in the total analysis, as well as the user's level of interest in studying genes which are only contained in a subset of genomes.
+3. Lowering the `min_coverage` parameter (i.e. to `50`) may be helpful when the input genome assemblies are fragmented.
+4. Lowering the `min_identity` parameter may be helpful when studying taxonomically diverse organisms with the goal of identifying shared gene content between different species.
