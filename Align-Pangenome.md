@@ -51,3 +51,30 @@ elements.
 3. The combination of `min_n_reads` and `min_n_genes` can be used to filter out samples from the final outputs, with the aim of excluding low-coverage samples.
 4. To identify gene bins which are differentially abundant between groups of samples, point to a `metadata` CSV which includes the metadata labels for each sample and specify the column which contains the basis of comparison with `formula`. The best way to make sure that the sample labels in `metadata` match up with the FASTQ inputs is to include a `samplesheet` CSV which explicitly states which FASTQ files belong to each sample.
 5. The simplest comparison for groups of samples is to use a column with `0` or `1`, in which case those two groups will be compared with `0` as the reference and `1` as the comparitor. If you provide multiple numeric values, it will be evaluated as a linear correlation. If you provide multiple non-numeric values, it will be evaluated as a series of categorical comparisons with each unique value being compared against the reference (which is picked as the one that comes alphanumerically first).
+
+#### Output Files:
+
+- Detailed information on the alignment of each sample to the gene catalog:
+  - `alignments/`
+- Output of the statistical analysis for differential abundance between sample groups. Will contain multiple subfolders if categorical comparisons were performed.
+  - `association/`
+- Metadata applied to each sample (CSV)
+  - `csv/metagenome.obs.csv.gz`
+- Abundance of each gene bin across each sample - number of reads per gene per sample
+  - `csv/metagenome.bins.X.csv.gz`
+- Abundance of each gene bin across each sample - proportion of reads per gene per sample
+  - `csv/metagenome.bins.prop.csv.gz`
+- Abundance of each gene across each sample - number of reads per gene per sample
+  - `csv/metagenome.genes.X.csv.gz`
+- Abundance of each gene across each sample - number of reads per gene per sample, normalized to gene length
+  - `csv/metagenome.genes.depth.csv.gz`
+- Coverage of each gene across each sample - proportion of each gene's length which was covered by reads in each sample
+  - `csv/metagenome.genes.coverage.csv.gz`
+- Bin-level abundance information in [AnnData](https://anndata.readthedocs.io/) format
+  - `h5ad/metagenome.bins.h5ad`
+- Gene-level abundance information in [AnnData](https://anndata.readthedocs.io/) format
+  - `h5ad/metagenome.genes.h5ad`
+- Detailed information on how many reads were aligned from each sample to each gene, in long format
+  - `read_alignments.csv.gz`
+- Aggregated information at the gene and bin level in [MuData](https://mudata.readthedocs.io/en/latest/) format
+  - `metagenome.h5mu`
