@@ -1,5 +1,8 @@
   * [Home](./Home)
   * [Getting Started](./Getting-Started)
+  * End-to-End Analysis
+    * [Build Pangenome](Build-Pangenome)
+    * [Align Pangenome](Align-Pangenome)
   * [Tutorial](./Tutorial)
   * [Scientific Background](./Scientific-Background)
   * [Tool Inventory](./Tool-Inventory)
