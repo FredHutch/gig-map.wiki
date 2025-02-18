@@ -40,3 +40,34 @@
 2. To filter out information from poor quality assemblies, try increasing the `min_genomes_per_gene` parameter. This will exclude genes from the analysis which are found in fewer than the indicated number of genomes. The number you set this to may depend on the number of genomes that are included in the total analysis, as well as the user's level of interest in studying genes which are only contained in a subset of genomes.
 3. Lowering the `min_coverage` parameter (i.e. to `50`) may be helpful when the input genome assemblies are fragmented.
 4. Lowering the `min_identity` parameter may be helpful when studying taxonomically diverse organisms with the goal of identifying shared gene content between different species.
+
+#### Output Files
+
+- Information on which gene bins are present across which individual genomes
+  - `bin_pangenome/genome_content.long.csv`
+- Listing of each gene contained in each gene bin, including gene annotations
+  - `bin_pangenome/gene_bins.csv`
+- Visual display of all genes across all genomes, annotated by gene bin
+  - `bin_pangenome/heatmap_unbinned_genes_all_genomes.html`
+- Visual display of gene bins across all genomes
+  - `bin_pangenome/heatmap_binned_genes_all_genomes.html`
+- Visual display of gene bins across genomes grouped by bin content
+  - `bin_pangenome/heatmap_binned_genes_grouped_genomes.html`
+- Physical layout of genes across genomes for each bin
+  - `bin_pangenome/layout/`
+- ANI for every pair of genomes as a rectangular table
+  - `distances.csv.gz`
+- Neighbor joining phylogenetic tree based on ANI for all genomes
+  - `ani_dendrogram.png(.pdf)`
+- Results of aligning the gene catalog against the genome collection (DIAMOND output format)
+  - `align/genomes.aln.csv.gz`
+- Amino acid sequences of each unique representative in the gene catalog (FASTA)
+  - `gene_catalog/centroids.faa.gz`
+- Table identifying which input gene was collapsed into each centroid representative (CSV)
+  - `gene_catalog/centroids.membership.csv.gz`
+- For each centroid in the gene catalog, FASTA with every input gene that it represents
+  - `genes/`
+- Minmer sketches used for calculating ANI for each genome pair
+  - `msh/`
+- Detailed pairwise MASH results for each combination of genomes in long output format
+  - `tsv/`
