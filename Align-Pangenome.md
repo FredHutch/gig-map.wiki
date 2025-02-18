@@ -1,3 +1,5 @@
+Workflow: `align_pangenome.nf`
+
 Align a set of metagenomic sequencing data to a binned pangenome in
 which the genes have been grouped by similar occurrence across genomes
 (using the `build_pangenome.nf` workflow).
@@ -10,6 +12,14 @@ By applying the results of gene binning to the metagenome alignment
 results using the same gene catalog, the diversity of a collection of
 organisms can be collapsed into units of those co-occurrent genetic
 elements.
+
+#### Analysis Steps:
+
+1. Align WGS reads to the gene catalog.
+2. Filter duplicate alignments so that each read aligns to <=1 gene from the catalog. Duplicate alignments are resolved using [FAMLI](https://github.com/FredHutch/FAMLI).
+3. Summarize the proportion of reads from each sample which aligns to each gene.
+4. Aggregate gene-level information using the gene bins (generated in the [Build Pangenome](Build-Pangenome) step).
+5. If sample metadata was provided, use [corncob](https://github.com/statdivlab/corncob) to identify gene bins which are differentially abundant between sample groups.
 
 #### Parameters:
 ```
