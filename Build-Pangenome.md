@@ -71,3 +71,11 @@
   - `msh/`
 - Detailed pairwise MASH results for each combination of genomes in long output format
   - `tsv/`
+
+#### Example Gene Bin Layout
+
+While gene bins are identified based on co-occurence across genomes, they often represent groups of genes which are found
+in a physically contiguous layout with synteny across genomes. To identify these patterns, inspect the plots in the `bin_pangenome/layout/` folder, which look like this:
+
+![Screenshot 2025-02-18 at 2 54 03 PM](https://github.com/user-attachments/assets/7c8982fa-c327-43ae-a368-b0c3d71242d6)
+
