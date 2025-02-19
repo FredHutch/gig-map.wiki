@@ -81,3 +81,19 @@ in a physically contiguous layout with synteny across genomes. To identify these
 
 ![Screenshot 2025-02-18 at 2 54 03 PM](https://github.com/user-attachments/assets/7c8982fa-c327-43ae-a368-b0c3d71242d6)
 
+#### Assessing Pangenome Structure
+
+One of the quickest way to evaluate whether the best combination of parameters was used
+to build a particular pangenome is to view the `bin_pangenome/heatmap_unbinned_genes_all_genomes.html`
+display:
+
+![Screenshot 2025-02-18 at 4 15 34 PM](https://github.com/user-attachments/assets/3dd3214e-774b-4144-ac09-75529e7c9f04)
+
+- Each row is a genome, each column is a gene. Blue indicates when the genome contains the gene.
+- The blue/red bar across the top shows the gene bins. Move your mouse over each block to see the bin ID.
+- The blue/red bar on the right-hand side shows the genome groups.
+- Clicking and dragging on the plot will zoom in to a particular area of interest. Double-click to zoom out.
+- Items to consider:
+  - Are there genomes which are missing a large fraction of genes from the core genome (i.e. the largest bin)? For pangenomes containing a single species, this might indicate poor quality assemblies which should be excluded in a future run.
+  - Does the grouping of genes into bins appropriately reflect the pattern of distribution that you observe across genomes? Are genes being broken into more bins than you think is appropriate? Increase the `max_dist_genes` to increase the bin size.
+  - Are there lots of small bins that you would like to exclude from the analysis? Increase the `min_bin_size` parameter to filter out small bins.
