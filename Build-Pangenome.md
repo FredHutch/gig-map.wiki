@@ -1,4 +1,6 @@
-### Build a pangenome dataset from a collection of genes and genomes
+Workflow: `build_pangenome.nf`
+
+Build a pangenome dataset from a collection of genes and genomes
 
 #### Analysis Steps:
 
