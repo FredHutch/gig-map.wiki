@@ -42,6 +42,7 @@ Build a pangenome dataset from a collection of genes and genomes
 2. To filter out information from poor quality assemblies, try increasing the `min_genomes_per_gene` parameter. This will exclude genes from the analysis which are found in fewer than the indicated number of genomes. The number you set this to may depend on the number of genomes that are included in the total analysis, as well as the user's level of interest in studying genes which are only contained in a subset of genomes.
 3. Lowering the `min_coverage` parameter (i.e. to `50`) may be helpful when the input genome assemblies are fragmented.
 4. Lowering the `min_identity` parameter may be helpful when studying taxonomically diverse organisms with the goal of identifying shared gene content between different species.
+5. When providing genomes and/or genes using FASTA files (as opposed to the NCBI genome table), make sure to avoid any non-alphanumeric characters. Anything a-z, A-Z, 0-9, spaces, dashes, underscores, should all be ok. Other characters might cause issues at various steps.
 
 #### Output Files
 
