@@ -2,6 +2,52 @@ Workflow: `build_pangenome.nf`
 
 Build a pangenome dataset from a collection of genes and genomes
 
+#### Input Data:
+
+The [NCBI Genome Database](https://www.ncbi.nlm.nih.gov/datasets/genome/)
+is the most convenient way to source genomes for building a pangenome collection.
+When everything is working well, you can simply search for your genomes of interest,
+download a TSV for those genomes, and run the `build_pangenome.nf` tool using that TSV input.
+
+![Screen Recording 2025-03-11 at 1 37 39 PM](https://github.com/user-attachments/assets/75589bdc-c963-46f0-961a-dc50e01383e1)
+
+However, when the NCBI server does not respond efficiently to the workflow, you may end
+up with a pangenome that does not contain the full set of input genomes.
+In that case, the alternative is to select the "Download Package" option from the NCBI Portal
+(making sure to select both the genome FASTA and protein FASTA options).
+
+![Screen Recording 2025-03-11 at 1 39 38 PM](https://github.com/user-attachments/assets/17ab477a-d6bd-45b8-9fb3-a49a83656007)
+
+Then you can organize the resulting files into a `genes/` and `genomes/` folder.
+The script below can help automate that process:
+
+```
+#!/bin/bash
+
+set -e
+
+mkdir -p genomes
+mkdir -p genes
+
+echo "Looking for data in ncbi_dataset/"
+[ -s ncbi_dataset ]
+
+for f in ncbi_dataset/data/*; do
+	if [ -s $f/protein.faa ]; then
+		echo $f;
+		cat $f/protein.faa | gzip -c > genes/${f##*/}.faa.gz;
+	fi;
+done
+
+for f in */*/*/*.fna; do
+	echo $f;
+	cp $f genomes/
+done
+gzip genomes/*.fna
+
+echo "Found $(ls genomes | wc -l) genomes and $(ls genes | wc -l) genes."
+```
+
 #### Analysis Steps:
 
 1. Genomes and genes will be downloaded from NCBI (if needed)
