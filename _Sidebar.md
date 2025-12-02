@@ -4,6 +4,7 @@
     * [Build Pangenome](Build-Pangenome)
     * [Align Pangenome](Align-Pangenome)
     * [Contrast Metagenomes](Contrast-Metagenomes)
+    * [Build Trees](Build-Trees)
   * [Advanced Notes](./Advanced-Notes)
     * [Scratch Space](./Scratch-Space)
 

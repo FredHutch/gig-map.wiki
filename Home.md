@@ -33,6 +33,7 @@ The primary components of `gig-map` can be executed with the following analysis 
 1. [Build Pangenome](Build-Pangenome) - Construct a pan-genome collection from a collection of reference genomes
 2. [Align Pangenome](Align-Pangenome) - Quantify the abundance of genes from a pangenome within a WGS dataset of metagenomes
 3. [Contrast Metagenomes](Contrast-Metagenomes) - Identify any gene bins which are differentially abundant between groups of metagenomes
+4. [Build Trees](Build-Trees) - Perform phylogenetic analysis on a pangenome generated in step 1
 
 ### Scientific Background
 
