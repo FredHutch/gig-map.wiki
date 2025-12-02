@@ -4,13 +4,6 @@
     * [Build Pangenome](Build-Pangenome)
     * [Align Pangenome](Align-Pangenome)
     * [Contrast Metagenomes](Contrast-Metagenomes)
-  * [Scientific Background](./Scientific-Background)
-  * [Tool Inventory](./Tool-Inventory)
-    * [Downloading Genomes and Genes](./downloading-genomes)
-    * [Deduplicating Genes](./deduplicating-genes)
-    * [Aligning Genes to Genomes](./aligning-genes-to-genomes)
-    * [Rendering Displays](./rendering-displays)
-    * [Searching Genomes](./searching-genomes)
   * [Advanced Notes](./Advanced-Notes)
     * [Scratch Space](./Scratch-Space)
 

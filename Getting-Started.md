@@ -75,8 +75,11 @@ nextflow run FredHutch/gig-map/<TOOL>.nf \
    -with-report
 ```
 
-- [[Follow an Analysis Tutorial|tutorial]]
-- [[See the Tool Inventory|tool-inventory]]
+## Analysis Workflows
+
+1. [Build Pangenome](Build-Pangenome) - Construct a pan-genome collection from a collection of reference genomes
+2. [Align Pangenome](Align-Pangenome) - Quantify the abundance of genes from a pangenome within a WGS dataset of metagenomes
+3. [Contrast Metagenomes](Contrast-Metagenomes) - Identify any gene bins which are differentially abundant between groups of metagenomes
 
 ## Advanced Notes
 

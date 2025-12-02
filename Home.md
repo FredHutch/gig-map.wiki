@@ -4,12 +4,14 @@ The `gig-map` repository contains a set of tools to help understand what protein
 genes are shared across a collection of microbial genomes -- a pangenome.
 It also provides the ability to estimate the relative abundance of different genes from
 one or more metagenomes, each of which is typically a mixture of multiple organisms.
+
 After building a pangenome and using it to analyze a collection of metagenomes, you can
 run statistical analysis to identify any elements within the pangenome whose relative
 abundance is significantly different bewteen groups of metagenome samples.
 These pangenome elements are made up of groups of proteins that are all found together
 across one or more genomes from the collection, often found together in an operon or
 genomic island.
+
 This series of analysis steps makes it possible to use microbiome analysis to identify
 culturable isolates of a particular species which contain genetic elements correlated
 with host phenotype or disease.
