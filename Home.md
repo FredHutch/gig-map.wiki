@@ -1,9 +1,18 @@
-## How to Make a Genes-in-Genomes Map
+## Genes-in-Genomes Map
 
-The `gig-map` repository contains a set of tools to help understand what genes are shared
-across a collection of microbial genomes. This wiki is intended to provide some useful guidance
-for running the code contained in this software repository. It assumes a basic familiarity with
-the command line and UNIX shell.
+The `gig-map` repository contains a set of tools to help understand what protein-coding
+genes are shared across a collection of microbial genomes -- a pangenome.
+It also provides the ability to estimate the relative abundance of different genes from
+one or more metagenomes, each of which is typically a mixture of multiple organisms.
+After building a pangenome and using it to analyze a collection of metagenomes, you can
+run statistical analysis to identify any elements within the pangenome whose relative
+abundance is significantly different bewteen groups of metagenome samples.
+These pangenome elements are made up of groups of proteins that are all found together
+across one or more genomes from the collection, often found together in an operon or
+genomic island.
+This series of analysis steps makes it possible to use microbiome analysis to identify
+culturable isolates of a particular species which contain genetic elements correlated
+with host phenotype or disease.
 
 ### Getting Started
 
@@ -11,28 +20,17 @@ To use this workflow for the first time, you will need to first make sure that a
 of basic utilities are set up in your computational environment. The `gig-map` repository
 uses [Nextflow](www.nextflow.io) to coordinate a collection of workflows. The software
 used at each step is distributed with [Docker](https://www.docker.com/) (or 
-[Singularity](https://sylabs.io/guides/2.6/user-guide/singularity_and_docker.html)) images.
-Optionally, the [BASH Workbench](https://github.com/FredHutch/bash-workbench) is a method
-described here for configuring the launch of each individual workflow contained
-within the repository.
+[Apptainer](https://sylabs.io/guides/2.6/user-guide/singularity_and_docker.html)) images.
 
 [[Read Details on Getting Started|getting-started]]
 
-### End-to-End Analysis
+### Analysis Workflows
 
-To provide a convenient wrapper for the most common application for gig-map, there are
-two primary workflows provided:
+The primary components of `gig-map` can be executed with the following analysis workflows:
 
 1. [Build Pangenome](Build-Pangenome) - Construct a pan-genome collection from a collection of reference genomes
-2. [Align Pangenome](Align-Pangenome) - Quantify the abundance of genes from a pangenome within a WGS dataset,
-and identify any gene bins which are differentially abundant between bins.
-
-### Tutorial
-
-Want to get started analyzing your data? Follow this step-by-step guide to analyze
-your collection of genes and genomes.
-
-[[Dive into the Tutorial|tutorial]]
+2. [Align Pangenome](Align-Pangenome) - Quantify the abundance of genes from a pangenome within a WGS dataset of metagenomes
+3. [Contrast Metagenomes](Contrast-Metagenomes) - Identify any gene bins which are differentially abundant between groups of metagenomes
 
 ### Scientific Background
 

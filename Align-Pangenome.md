@@ -4,14 +4,11 @@ Align a set of metagenomic sequencing data to a binned pangenome in
 which the genes have been grouped by similar occurrence across genomes
 (using the `build_pangenome.nf` workflow).
 
-Those binned gene groups will be used to summarize a batch of metagenomic
-data, and the similarity of gene abundance across metagenomes will be
-tested for concordence with the similarity across genomes.
-
-By applying the results of gene binning to the metagenome alignment
-results using the same gene catalog, the diversity of a collection of
-organisms can be collapsed into units of those co-occurrent genetic
-elements.
+After alignment, the relative abundance of each pangenome bin will be
+summarized in terms of RPKM (reads per kilobase of reference, per million
+reads sequenced). This metric adjusts for differences in gene length
+between pangenome bins, as well as differences in sequencing depth across
+metagenome samples.
 
 #### Analysis Steps:
 
@@ -19,7 +16,6 @@ elements.
 2. Filter duplicate alignments so that each read aligns to <=1 gene from the catalog. Duplicate alignments are resolved using [FAMLI](https://github.com/FredHutch/FAMLI).
 3. Summarize the proportion of reads from each sample which aligns to each gene.
 4. Aggregate gene-level information using the gene bins (generated in the [Build Pangenome](Build-Pangenome) step).
-5. If sample metadata was provided, use [corncob](https://github.com/statdivlab/corncob) to identify gene bins which are differentially abundant between sample groups.
 
 #### Parameters:
 ```
@@ -47,9 +43,6 @@ elements.
 --genome_groups     Grouping of genomes by gene content (e.g. genome_groups.csv)
 --output            Folder where output files will be written
 
---metadata          Optional: Metadata table used to compare samples (CSV)
---formula           Optional: Column(s) from metadata table used for comparison
-
 --min_n_reads       Exclude any samples with fewer than this number of reads aligned (default: 0)
 --min_n_genes       Exclude any samples with fewer than this number of genes detected (default: 0)
 ```
@@ -59,15 +52,21 @@ elements.
 1. The `genes` parameter should point to the `centroids.faa.gz` output from `build_pangenome.nf`.
 2. The value of `min_identity` should ideally match that which was used to construct the pangenome.
 3. The combination of `min_n_reads` and `min_n_genes` can be used to filter out samples from the final outputs, with the aim of excluding low-coverage samples.
-4. To identify gene bins which are differentially abundant between groups of samples, point to a `metadata` CSV which includes the metadata labels for each sample and specify the column which contains the basis of comparison with `formula`. The best way to make sure that the sample labels in `metadata` match up with the FASTQ inputs is to include a `samplesheet` CSV which explicitly states which FASTQ files belong to each sample.
-5. The simplest comparison for groups of samples is to use a column with `0` or `1`, in which case those two groups will be compared with `0` as the reference and `1` as the comparitor. If you provide multiple numeric values, it will be evaluated as a linear correlation. If you provide multiple non-numeric values, it will be evaluated as a series of categorical comparisons with each unique value being compared against the reference (which is picked as the one that comes alphanumerically first).
 
 #### Output Files:
 
+- Table summarizing the depth of sequencing for every gene in every sample:
+  -	`read_alignments.csv.gz`
+- Table summarizing the depth of sequencing for every pangenome bin in every sample:
+  -	`bin_summary.csv.gz`
+- Relative abundance of every pangenome bin in each sample in units of RPKM:
+  -	`bin_abundance/rpkm.csv.gz`
+- Relative abundance of every pangenome bin in each sample in units of the proportion of reads from the sample which were aligned:
+  -	`bin_abundance/prop_reads_aligned.csv.gz`
+- Relative abundance of every pangenome bin in each sample in units of the absolute number of reads from the sample which were aligned:
+  -	`bin_abundance/n_reads_aligned.csv.gz`
 - Detailed information on the alignment of each sample to the gene catalog:
   - `alignments/`
-- Output of the statistical analysis for differential abundance between sample groups. Will contain multiple subfolders if categorical comparisons were performed.
-  - `association/`
 - Metadata applied to each sample (CSV)
   - `csv/metagenome.obs.csv.gz`
 - Abundance of each gene bin across each sample - number of reads per gene per sample

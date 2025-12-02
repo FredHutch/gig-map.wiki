@@ -3,9 +3,8 @@
 To get up and running with `gig-map`, the basic tasks required are:
  
 - [Install Nextflow](#install-nextflow)
-- [Install Docker](#install-docker)
-- [Install the BASH Workbench](#install-the-bash-workbench)
-- [Load the `gig-map` repository](#load-the-repository)
+- [Install Docker](#install-docker-for-local-execution)
+- [Configure Nextflow](#configure-nextflow)
 - [Start using `gig-map`](#get-started)
 
 ## Install Nextflow
@@ -27,15 +26,7 @@ Often the folder `/usr/local/bin` is in that list, and you can copy the download
 to that folder with `cp nextflow /usr/local/bin/`. Finally, make sure that the file is
 set to executable mode with `chmod a+x /usr/local/bin/nextflow`.
 
-## Install jq
-
-One of the utilities which `gig-map` takes advantage of is `jq`, a small script for
-manipulating JSON files. If you encounter the error `jq: command not found`, please
-follow the instructions [here](https://stedolan.github.io/jq/download/) for downloading
-it and installing on your system. You may need to follow the similar guidance as shown
-above for placing the executable in your `PATH`.
-
-## Install Docker
+## Install Docker for Local Execution
 
 All of the software dependencies for `gig-map` are distributed to users via reproducible
 software containers (i.e. [Docker](https://www.docker.com/) images). If `gig-map` is
@@ -47,62 +38,42 @@ However, this approach is not practical for shared
 computing clusters, and is not required for cloud computing platforms.
 
 For shared computing clusters which typically do not allow the use of
-Docker, the most appropriate solution may be instead to use Singularity.
-For more details, see our brief guide for [[using Singularity with the BASH Workbench|using-singularity]].
+Docker, the most appropriate solution may be instead to use Apptainer.
 
-## Install the BASH Workbench
+## Configure Nextflow
 
-The BASH Workbench is used to help you set up each of the `gig-map` tools
-with each of the appropriate options needed for execution. At its core,
-the BASH Workbench is a simple Python utility which creates BASH scripts
-based on templates and helps you run them. The `gig-map` templates are
-all configured in the
-[`._wb/` folder](https://github.com/FredHutch/gig-map/tree/main/._wb/tool)
-in a format which can be used by the BASH Workbench.
+It is almost always a good idea to set up a `nextflow.config` file containing details
+of how workflows should be executed on a particular system.
+While the [Nextflow website](https://nextflow.io) contains lots of configuration options,
+the primary elements that should be addressed are:
 
-To install the BASH Workbench, follow [the instructions here](https://github.com/FredHutch/bash-workbench/wiki).
-
-One of the benefits of using the BASH Workbench is that it helps provide
-guidance when setting up the parameters for a particular analysis, making
-it harder to mistype file paths, add variables of the wrong type, or ask
-for an option which isn't available.
-
-![enter-params](https://user-images.githubusercontent.com/5215560/165968603-89f0c86b-f4b9-4a70-b9fa-dc4b4990e59c.gif)
-
-## Load the Repository
-
-To install the `gig-map` repository of tools in your environment simply:
-- open the BASH Workbench (with the `wb` command)
-- select "Manage Repositories"
-- select "Download New Repository"
-- enter `FredHutch/gig-map` as the repository name
-- confirm the download
-
-And this repository will be added to your environment.
-
-![download_repository](https://user-images.githubusercontent.com/5215560/165820860-3b330286-e91f-4e0f-ab0e-55359d32015b.gif)
-
-To update the version of `gig-map` being used on your system, you can
-select the option:
-
-```
--> Manage Repositories
-   -> Manage repository gig-map
-      -> Update to latest version 
-```
+- Work directory: pick a location where intermediate files should be placed
+- Container use: set up Docker (for a local machine) or Apptainer (for HPC)
+- Apptainer: If working on an HPC, set up a shared folder to use for storing images
+- HPC / Cloud: Configure any external systems used for job execution (e.g. AWS, SLURM)
 
 ## Get Started
 
 When running each of the `gig-map` tools, the easiest way to stay organized
-is to keep each unit of analysis in its own folder. Because the BASH
-Workbench will save a copy of the code that was run at each step, you can
-then go back and see exactly what was done to produce the outputs in each
-directory.
+is to keep each unit of analysis in its own folder.
+Each folder should contain at least two files:
 
-Once you're ready to make your own maps, navigate to a folder which you want
-to use for the outputs of one of the tools, launch the `wb`, select
-`Run Tool`, and select the `gig-map` tool that you want to run.
+- `run.sh`: The shell command used to launch the workflow
+- `params.json`: The listing of parameters used to run the workflow
 
+Example `run.sh`:
+
+```{shell}
+#!/bin/bash
+
+set -euo pipefail
+
+nextflow run FredHutch/gig-map/<TOOL>.nf \
+   -params-file params.json \
+   -c /path/to/nextflow.config \
+   -resume \
+   -with-report
+```
 
 - [[Follow an Analysis Tutorial|tutorial]]
 - [[See the Tool Inventory|tool-inventory]]

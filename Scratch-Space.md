@@ -16,12 +16,12 @@ computing service, make sure to use a storage location within your cloud computi
 account. Finally, if running on a shared computing cluster, make sure to use the
 'scratch' storage volume which has been made available to you.
 
-## Cached Singularity Images
+## Cached Apptianer Images
 
-When running a workflow with Singularity, each software image must be saved as a file
+When running a workflow with Apptianer, each software image must be saved as a file
 object. Since these files can be quite large, it is often best to store them in
 a less costly location. To help support this need for shared computing clusters,
 the scratch space used for the `work/` files can also be used for a separate folder
-named `singularity/`. This folder will be populated by Nextflow with the Singularity
+named `apptianer/`. This folder will be populated by Nextflow with the Apptianer
 image files needed for any particular workflow. It can be easily deleted and re-created
 by Nextflow, and so it does not need to be saved in a backed-up location on the filesystem.
