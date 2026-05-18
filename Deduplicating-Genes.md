@@ -1,44 +1,53 @@
-## Gene Deduplication is Necessary
+# Deduplicating Genes (`deduplicate.nf`)
 
-While `gig-map` can be used to align any set of genes against any set of genomes,
-it is commonly used to align the complete set of genes found across a group of
-genomes against all of those genomes. When performing this alignment process, it
-is very important that _no genes are duplicated in the input_. The `gig-map` code
-is designed with the expectation that every gene in the query set is present only
-once, and any overlapping genes will be filtered out from the final alignment.
+Cluster a collection of amino acid gene sequences by similarity and output a single representative (centroid) per cluster. This step is necessary before aligning genes against genomes, because `gig-map` requires that each gene in the query set appear exactly once.
 
-To make it easier to prepare a set of genes for alignment, we have included a utility
-for _deduplication_, or selecting a subset of genes which have unique sequences
-(based on a specified threshold of alignment identity and coverage).
+## Why Deduplication Is Necessary
 
+When building a pangenome by collecting genes from many genomes, the same gene will often appear in dozens or hundreds of genomes with near-identical sequences. Aligning all of those copies separately would produce redundant, overlapping results that are difficult to interpret. Deduplication selects a single representative sequence per cluster, ensuring that each position in the final alignment map corresponds to a unique gene.
 
-## Deduplicating Genes
-
-To deduplicate a collection of genes, the input genes must be present within
-one or more gzip-compressed FASTA files in a single folder. If you want
-to combine files which are located in different folders, simply create symlinks
-for those files into a single folder.
+The clustering algorithm used is `mmseqs2`. Any two genes that exceed both the similarity and coverage thresholds are considered duplicates; only the centroid of each cluster is retained.
 
 ## Inputs and Outputs
 
 ### Inputs
 
-- `genes`: Folder containing all genes to be analyzed. All files must be in amino acid FASTA format (gzip-compressed)
-- `cluster_similarity`: Amino acid similarity used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
-- `cluster_coverage`: Alignment coverage coverage used for clustering (ranges from 0.0 to 1.0) [default: 0.9]
-- `min_gene_length`: Minimum amino acid length threshold used to filter genes [default: 50]
+| Parameter | Description | Default |
+|---|---|---|
+| `--genes` | Folder containing amino acid gene FASTA files (gzip-compressed) | required |
+| `--output` | Folder where output files will be written | required |
+| `--cluster_similarity` | Amino acid similarity threshold for clustering (0.0–1.0) | `0.9` |
+| `--cluster_coverage` | Alignment coverage threshold for clustering (0.0–1.0) | `0.9` |
+| `--min_gene_length` | Minimum amino acid length; shorter sequences are excluded | `50` |
 
 ### Outputs
 
-- `centroids.faa.gz`: Sequences of the deduplicated genes (FASTA)
-- `centroids.annot.csv.gz`: Table with any annotations available for the deduplicated genes (columns: `gene_id` and `combined_name`)
-- `centroids.membership.csv.gz`: Description of which genes were grouped together by the `mmseqs2` algorithm during deduplication
+| File | Description |
+|---|---|
+| `centroids.faa.gz` | Amino acid FASTA of deduplicated representative sequences |
+| `centroids.annot.csv.gz` | Annotation table for the deduplicated genes (columns: `gene_id`, `combined_name`) |
+| `centroids.membership.csv.gz` | Table mapping every input gene to its cluster centroid |
+
+The `centroids.faa.gz` file is the primary input to [[align_genomes.nf|Aligning-Genes-to-Genomes]]. The annotation file `centroids.annot.csv.gz` is used by [[bin_genes.nf|Bin-Genes]] to carry gene annotations through to the binning outputs.
+
+## Typical Usage
+
+```bash
+nextflow run FredHutch/gig-map/deduplicate.nf \
+    --genes results/genes/ \
+    --output results/deduplicate/
+```
 
 ![deduplicate_genes](https://user-images.githubusercontent.com/5215560/165821197-d08febc3-8b41-4786-8ba6-a68752dd0c76.gif)
 
+## Notes
+
+- Input FASTA files must be gzip-compressed. If your gene files are in different folders, create symlinks into a single folder before running.
+- The similarity and coverage thresholds are expressed as fractions (0.0–1.0), not percentages. A value of `0.9` means 90%.
+- The `centroids.membership.csv.gz` file is useful for tracing which source genes contributed to each centroid, for example when mapping back annotations from original genome databases.
+
 ## Useful References
 
-Other useful references may be:
-- [[Downloading genes from NCBI|downloading-genomes]]
-- [[Getting started|getting-started]]
-- [[Scientific background|scientific-background]]
+- [[Downloading Genomes and Genes from NCBI|Downloading-Genomes]]
+- [[Aligning Genes to Genomes|Aligning-Genes-to-Genomes]]
+- [[Low-Level Tools|Low-Level-Tools]]

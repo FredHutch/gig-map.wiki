@@ -1,107 +1,100 @@
-Sometimes you just want to identify which genomes may contain a set of
-genes of interest, without going through the computationally expensive
-effort of performing exhaustive alignment against all of those genomes.
-`gig-map` provides this functionality by creating compressed searchable
-'sketches' of genome collections. Those 'sketches' can be rapidly queried
-for presence of a particular gene (or better yet, a set of genes).
-This set of tools is most useful for people with large genome collections
-which they may want to search in the future, identifying which genomes
-in the collection contain some genes of interest.
+# Searching Genome Collections (`sketch_genomes.nf`, `search_sketches.nf`)
 
-## Using minmers to rapidly search genomes
+Rapidly identify which genomes in a large collection may contain a set of protein-coding genes of interest, without running a full exhaustive alignment. `gig-map` provides two tools for this: `sketch_genomes.nf` creates compact searchable sketches of a genome collection, and `search_sketches.nf` queries those sketches with one or more protein sequences.
 
-The concept of a 'sketch' refers to a robust body of work using compressed
-sequence representations (minmers) to rapidly compare genomes.
-The foundational instance of minmer-based sketching is a program called
-_Mash_, created by an insightful group of researchers including Adam Phillippy,
-Brian Ondov, Todd Treangen, Sergey Koren, Pall Melsted, and others.
+This approach is most useful for large genome collections that you want to search repeatedly with different query sets.
 
-Ondov, B.D., Treangen, T.J., Melsted, P. et al. Mash: fast genome and metagenome distance estimation using MinHash. Genome Biol 17, 132 (2016). [https://doi.org/10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
+## Using Minmers to Rapidly Search Genomes
 
-Based on the utility and popularity of minmer-based searching approaches,
-a number of other implementations were created and continue to be extremely
-useful in a number of applications including long-read sequencing, genome
-assembly, microbial genomics, and metagenomics.
-Some of those implementations include:
+A "sketch" is a compact representation of a genome built from a fixed number of representative _k_-mers (minmers). Pairwise comparison of sketches is much faster than full sequence alignment, enabling rapid screening of thousands of genomes in seconds.
 
-- [sourmash](https://sourmash.readthedocs.io/en/latest/sourmash-sketch.html) - C. Titus Brown
-- [finsh](https://joss.theoj.org/papers/10.21105/joss.00505) - Roderick Bovee and Nick Greenfield
-- [mash screen](https://genomebiology.biomedcentral.com/articles/10.1186/s13059-019-1841-x)
+The concept originates from the _Mash_ tool:
 
-The implementation used in `gig-map` is the original _Mash_ utility.
-However, amino acid sequences are used instead of nucleotide sequences.
-This gives the user the ability to search for coding sequences within
-large genome collections.
+> Ondov, B.D., Treangen, T.J., Melsted, P. et al. Mash: fast genome and metagenome distance estimation using MinHash. Genome Biol 17, 132 (2016). [https://doi.org/10.1186/s13059-016-0997-x](https://doi.org/10.1186/s13059-016-0997-x)
 
-## Picking sketch parameters
+`gig-map` uses the original Mash implementation but operates on **amino acid sequences** translated from genome ORFs rather than nucleotide sequences. This enables searching for protein-coding genes within genome collections.
 
-The speed and utility of sketches comes from their fixed size, both in the number
-of _k_-mers included in the sketch and the value of _k_ which is used.
-A more complete explanation of those terms can be found [in the mash documentation](https://mash.readthedocs.io/en/latest/sketches.html#sketches).
+## Picking Sketch Parameters
 
-For the purpose of this tool, what the user should know is that sketches can only
-be compared if they have the same _k_-mer length as well as the same number of
-_k_-mers.
-Changing either of those values makes the sketches incompatible.
+Two parameters control sketch behavior and must be consistent between `sketch_genomes.nf` and `search_sketches.nf`:
 
-Generally speaking, selecting larger values of _k_ will make the sketch
-more sequence specific, and smaller values will be more general.
-Because each match must be exact, any variants that occur within
-two homologous sequences will cause that _k_-mer to not be found.
+- **`--kmer_size`**: The length of each _k_-mer. Larger values increase sequence specificity (fewer cross-species matches); smaller values are more permissive. Sketches are only comparable if built with the same `kmer_size`.
+- **`--sketch_size`**: The number of _k_-mers included per sketch. Larger values increase sensitivity (minimum detectable similarity = 1/sketch_size) at the cost of longer search times.
 
-Selecting a larger sketch size (a larger number of _k_-mers in each sketch)
-will provide a greater degree of sensitivity with the trade-off of a longer
-time required to search those sketches.
-For a sketch with 1,000 _k_-mers, the greatest degree of sensitivity
-possible would be 1/1000, or 0.1%. Similarly, by increasing the sketch
-size to 10,000 it would be possible to detect 1/10,000 matches for a
-sensitivity of 0.01%.
+For example, a sketch with 10,000 _k_-mers can detect sequence similarity as low as 0.01%, while a sketch with 1,000 _k_-mers has a minimum sensitivity of 0.1%.
 
-It may be worth exploring a few different sets of parameters to find
-the combination which is most appropriate for your use-case.
+Sketches built with different `kmer_size` or `sketch_size` values are incompatible.
 
-## Sketching genomes
+## Sketching Genomes (`sketch_genomes.nf`)
 
-To index a genome collection, run the `sketch_genomes` tool:
+Index a genome collection by creating a single combined sketch file.
 
-Inputs:
+### Inputs
 
-- `genomes`: A folder containing the genomes to sketch
-- `recursive`: Whether or not to include files in subdirectories
-- `sketch_folder`: Output folder for the combined sketches of all genomes
-- `sketch_size`: Number of _k_-mers to include in each sketch
-- `kmer_size`: Length of _k_-mers used for sketching
-- `gencode`: Genetic code to use for conceptual translation of genome sequences
+| Parameter | Description | Default |
+|---|---|---|
+| `--genomes` | Folder containing genome nucleotide FASTA files to sketch | required |
+| `--sketch_folder` | Output folder for the combined sketch file | required |
+| `--recursive` | Include files in subdirectories | `false` |
+| `--minsize` | Minimum ORF size to include in sketching | `100` |
+| `--gencode` | Genetic code for conceptual translation of ORFs | `11` |
+| `--sketch_size` | Number of minmers per sketch | `1000` |
+| `--kmer_size` | Length of _k_-mers used for sketching | `9` |
 
-Outputs:
+### Outputs
 
-- `combined_genomes.msh`: The combined sketches of all genomes in the collection
-- `combined_genomes.txt`: Text file containing the full path of all genomes which were indexed
+| File | Description |
+|---|---|
+| `combined_genomes.msh` | Combined sketch file for all genomes in the collection |
+| `combined_genomes.txt` | List of full paths for all genomes that were indexed |
 
-## Searching sketched genomes
+### Example
 
-To search an indexed genome collection, run the `search_sketches` tools:
+```bash
+nextflow run FredHutch/gig-map/sketch_genomes.nf \
+    --genomes /path/to/genomes/ \
+    --sketch_folder results/sketches/
+```
 
-Inputs:
-- `query`: Protein sequence(s) to search against those genomes (in FASTA format); Multiple files may be specified with wildcard characters
-- `genome_sketches`: Single file containing all of the genome sketches to search against (`combined_genomes.msh`)
-- `search_results`: Output folder used to write results
-- `kmer_size`: Length of  _k_-mers used for sketching. Must match the value used to sketch genomes.
-- `sketch_size`: Number of  _k_-mers to include in the query for each sketch
+## Searching Sketched Genomes (`search_sketches.nf`)
 
-Outputs:
+Query a pre-built sketch file with one or more protein sequences.
 
-- `*.dists.csv`: For each of the `query` input sequences, an output file will be created in CSV format with the 'mash_distance' and number of matching _k_-mers.
+### Inputs
 
-## Mash Distance
+| Parameter | Description | Default |
+|---|---|---|
+| `--query` | Protein sequence(s) to search, in FASTA format; wildcard characters are accepted for multiple files | required |
+| `--genome_sketches` | Combined sketch file from `sketch_genomes.nf` (e.g. `combined_genomes.msh`) | required |
+| `--search_results` | Folder where results will be written | required |
+| `--sketch_size` | Number of minmers per query sketch; must match the value used to build `genome_sketches` | `1000` |
+| `--kmer_size` | Length of _k_-mers; must match the value used to build `genome_sketches` | `9` |
 
-The primary output of the `search_sketches` tool is a CSV file with the number of matching _k_-mers as well as
-the 'mash_distance' for the comparison. This metric takes into account the differences in sequence size between
-the query and the reference in order to estimate the sequence similarity of the original source genomes.
-In practical evaluations, the 'mash_distance' is correlated closely with average nucleotide identity, although
-many of those assumptions may not be valid when searching a small number of protein coding sequences against
-incompletely-annotated bacterial genomes.
-For more details on this distance metric, read through [the official documentation](https://mash.readthedocs.io/en/latest/distances.html?highlight=mash%20distance#mash-distance-formulation).
+### Outputs
 
-The most prudent use of this tool is to quickly identify specific genomes which may then be searched
-more exhaustively with the tool for [[aligning genes to genomes|aligning-genes-to-genomes]].
+| File | Description |
+|---|---|
+| `*.dists.csv` | One CSV per query sequence, reporting the Mash distance and number of matching _k_-mers for each genome |
+
+### Example
+
+```bash
+nextflow run FredHutch/gig-map/search_sketches.nf \
+    --query "queries/*.faa" \
+    --genome_sketches results/sketches/combined_genomes.msh \
+    --search_results results/search/
+```
+
+## Interpreting Results: Mash Distance
+
+The primary output metric is the **Mash distance**, a value between 0 and 1 where 0 indicates identical sequences and 1 indicates no shared _k_-mers. Mash distance is closely correlated with average nucleotide identity (ANI), though this relationship may be less reliable when searching a small number of protein sequences against incompletely annotated bacterial genomes.
+
+For full documentation of the Mash distance metric, see the [official Mash documentation](https://mash.readthedocs.io/en/latest/distances.html).
+
+The most productive use of this tool is to quickly narrow down a large collection to candidate genomes, which can then be searched exhaustively with [[align_genomes.nf|Aligning-Genes-to-Genomes]].
+
+## Useful References
+
+- [[Aligning Genes to Genomes|Aligning-Genes-to-Genomes]]
+- [[Compute ANI|Compute-ANI]]
+- [[Low-Level Tools|Low-Level-Tools]]

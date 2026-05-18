@@ -1,55 +1,47 @@
-## Genes-in-Genomes Map
+## Genes-in-Genomes Map (gig-map)
 
-The `gig-map` repository contains a set of tools to help understand what protein-coding
-genes are shared across a collection of microbial genomes -- a pangenome.
-It also provides the ability to estimate the relative abundance of different genes from
-one or more metagenomes, each of which is typically a mixture of multiple organisms.
+`gig-map` is a Nextflow-based tool suite for pangenome analysis of microbial genomes and metagenomes.
+It builds a nonredundant pangenome from reference genomes, quantifies the abundance of pangenome
+elements across metagenome samples, and identifies which elements are statistically associated
+with sample groups or phenotypes.
 
-After building a pangenome and using it to analyze a collection of metagenomes, you can
-run statistical analysis to identify any elements within the pangenome whose relative
-abundance is significantly different bewteen groups of metagenome samples.
-These pangenome elements are made up of groups of proteins that are all found together
-across one or more genomes from the collection, often found together in an operon or
-genomic island.
-
-This series of analysis steps makes it possible to use microbiome analysis to identify
-culturable isolates of a particular species which contain genetic elements correlated
-with host phenotype or disease.
-
-### Getting Started
-
-To use this workflow for the first time, you will need to first make sure that a set
-of basic utilities are set up in your computational environment. The `gig-map` repository
-uses [Nextflow](www.nextflow.io) to coordinate a collection of workflows. The software
-used at each step is distributed with [Docker](https://www.docker.com/) (or 
-[Apptainer](https://sylabs.io/guides/2.6/user-guide/singularity_and_docker.html)) images.
-
-[[Read Details on Getting Started|getting-started]]
+The core analytical unit is the **gene bin**: a group of co-occurring protein-coding genes that
+tend to appear together across genomes, often representing an operon or genomic island.
+By tracking gene bin abundance across metagenomes, `gig-map` connects microbiome-level signals
+back to specific genetic elements that can be studied in culturable isolates.
 
 ### Analysis Workflows
 
-The primary components of `gig-map` can be executed with the following analysis workflows:
+The four high-level workflows form a logical pipeline. Each is a standalone Nextflow entrypoint
+that can be run independently once its required inputs are available.
 
-1. [Build Pangenome](Build-Pangenome) - Construct a pan-genome collection from a collection of reference genomes
-2. [Align Pangenome](Align-Pangenome) - Quantify the abundance of genes from a pangenome within a WGS dataset of metagenomes
-3. [Contrast Metagenomes](Contrast-Metagenomes) - Identify any gene bins which are differentially abundant between groups of metagenomes
-4. [Build Trees](Build-Trees) - Perform phylogenetic analysis on a pangenome generated in step 1
+| Workflow | Entrypoint | What it does |
+|---|---|---|
+| [Build Pangenome](Build-Pangenome) | `build_pangenome.nf` | Download or import reference genomes and genes, deduplicate the gene catalog, align genomes against it, and bin genes and genomes by co-occurrence. |
+| [Build Trees](Build-Trees) | `build_trees.nf` | Compute multiple sequence alignments and RAxML-ng phylogenetic trees for each gene bin produced by Build Pangenome. |
+| [Align Pangenome](Align-Pangenome) | `align_pangenome.nf` | Align metagenomic WGS reads to the gene catalog, resolve multi-mapping reads with FAMLI, and summarize abundance at the gene and bin level. |
+| [Contrast Metagenomes](Contrast-Metagenomes) | `contrast_metagenomes.nf` | Run statistical association tests comparing gene bin abundance between defined groups of metagenome samples. |
+
+A typical project runs these workflows in order: Build Pangenome → (optionally) Build Trees → Align Pangenome → Contrast Metagenomes.
+
+### Getting Started
+
+New users should begin with the [[Getting Started|Getting-Started]] page, which covers
+Nextflow installation, container setup (Docker or Apptainer), configuration, and the
+recommended folder/file layout for running workflows.
 
 ### Scientific Background
 
-The world of pan-genome analysis is rather complex, and `gig-map` only tackles a very
-small part of this intellectual space. We invite you to read more about the scientific
-background and motivation for the computational tools provided here:
+For context on pangenome analysis concepts and the design choices in `gig-map`, see the
+[[Scientific Background|scientific-background]] page.
 
-[[Read Details on Scientific Background|scientific-background]]
+### Low-Level Tools
 
-### Tool Inventory
+In addition to the four high-level workflows, `gig-map` provides individual low-level tools
+for tasks such as downloading genomes, deduplicating gene sequences, performing alignments,
+and generating interactive visualizations. See the [[Tool Inventory|tool-inventory]] for a
+complete listing.
 
-Rather than providing a single stand-alone workflow, `gig-map` provides a small collection
-of distinct tools which can be used together in different combinations. These include
-utilities for downloading genes and genomes, deduplicating gene sequences, performing
-sequence alignments, and generating interactive visualizations.
+---
 
-[[Read Details on Tool Inventory|tool-inventory]]
-
-![Screenshot](https://github.com/FredHutch/gig-map/raw/main/example_files/screenshots/Screen%20Shot%202021-12-14%20at%203.48.19%20PM.png)
+![Pangenome heatmap screenshot](https://github.com/FredHutch/gig-map/raw/main/example_files/screenshots/Screen%20Shot%202021-12-14%20at%203.48.19%20PM.png)
